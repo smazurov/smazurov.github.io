@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ .Title }}</title>
+  <link rel="icon" href="{{ "favicon.ico" | absURL }}">
+  {{/* The public proxy serves the same page at every path, including asset paths. */}}
+  <style>
+    {{ range slice "core/license" "core/theme-vars" "core/reset" "common/profile-mode" }}
+      {{ (resources.Get (printf "css/%s.css" .)).Content | safeCSS }}
+    {{ end }}
+    .main .profile { min-height: 100svh; padding: var(--gap); }
+    .profile_inner { max-width: 26rem; }
+    .profile_inner p { color: var(--secondary); }
+    .profile_inner p a { text-decoration: underline; text-underline-offset: 3px; }
+    .button { font-size: 16px; }
+  </style>
+</head>
+<body class="{{ site.Params.defaultTheme }}">
+  <main class="main">
+    <div class="profile">
+      <div class="profile_inner">
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+        <a class="button" href="https://pangolin.net/install"><span class="button-inner">Get Pangolin</span></a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

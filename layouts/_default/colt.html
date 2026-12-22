@@ -11,6 +11,7 @@
     {{ range slice "core/license" "core/theme-vars" "core/reset" "common/profile-mode" }}
       {{ (resources.Get (printf "css/%s.css" .)).Content | safeCSS }}
     {{ end }}
+    html { overflow-y: auto; color-scheme: dark; }
     .main .profile { min-height: 100svh; padding: var(--gap); }
     .profile_inner { max-width: 26rem; }
     .profile_inner p { color: var(--secondary); }
